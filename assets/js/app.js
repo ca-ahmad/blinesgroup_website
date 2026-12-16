@@ -118,3 +118,18 @@ if(location.hash){var _t=document.querySelector(location.hash); if(_t){setTimeou
   inp.addEventListener('keydown',function(e){ if(e.key==='Enter') tryOpen(); });
   try{ if(sessionStorage.getItem('blWorkOk')==='1'){ gate.style.display='none'; grid.classList.add('show'); grid.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in'); }); } }catch(e){}
 })();
+
+/* ---- work category filter (in-place, no navigation) ---- */
+(function(){
+  var btns=document.querySelectorAll('.wf-btn'); if(!btns.length) return;
+  var items=[].slice.call(document.querySelectorAll('#workCards .work-item'));
+  var empty=document.getElementById('workEmpty');
+  function apply(cat){
+    var shown=0;
+    items.forEach(function(it){ var m=(cat==='all'||it.getAttribute('data-cat')===cat); it.style.display=m?'':'none'; if(m) shown++; });
+    if(empty) empty.style.display=shown?'none':'';
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); apply(b.getAttribute('data-cat'));
+  }); });
+})();
