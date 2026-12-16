@@ -173,6 +173,7 @@
   .ci.wa i{border-color:var(--wa); background:rgba(37,211,102,.1);} .ci.wa i svg{stroke:var(--wa);}
   .ci b{display:block; color:#fff; font-size:14px; font-weight:400;}
   .ci small{color:rgba(255,255,255,.65); font-size:12.5px;}
+  a.ci{text-decoration:none; transition:opacity .2s;} a.ci:hover{opacity:.82;} a.ci:hover b{color:var(--gold);}
   .hours li{display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.08); font-size:13.5px; color:rgba(255,255,255,.85);}
   .hours li:last-child{border-bottom:0;} .hours li.off{color:rgba(255,255,255,.5);}
   .hours time{direction:ltr; unicode-bidi:isolate;}
@@ -287,9 +288,9 @@
   }
   @media (max-width:767px){
     .nav .wrap{height:64px;}
-    .nav-mobile{position:fixed; top:0; inset-inline-end:0; width:min(82vw,320px); height:100vh; background:#fff; z-index:60; transform:translateX(100%); transition:transform .35s cubic-bezier(.22,.8,.25,1); box-shadow:-20px 0 50px rgba(27,42,78,.15); padding:84px 30px 30px; display:flex; flex-direction:column; gap:4px;}
-    [dir="rtl"] .nav-mobile{inset-inline-end:auto; inset-inline-start:0; transform:translateX(-100%); box-shadow:20px 0 50px rgba(27,42,78,.15);}
-    .nav-mobile.open{transform:translateX(0);}
+    .nav-mobile{position:fixed; top:0; right:0; left:auto; width:min(82vw,320px); max-width:100vw; height:100vh; height:100dvh; background:#fff; z-index:60; transform:translateX(100%); visibility:hidden; transition:transform .35s cubic-bezier(.22,.8,.25,1), visibility 0s linear .35s; box-shadow:-20px 0 50px rgba(27,42,78,.15); padding:84px 30px 30px; display:flex; flex-direction:column; gap:4px;}
+    [dir="rtl"] .nav-mobile{right:auto; left:0; transform:translateX(-100%); box-shadow:20px 0 50px rgba(27,42,78,.15);}
+    .nav-mobile.open{transform:translateX(0); visibility:visible; transition:transform .35s cubic-bezier(.22,.8,.25,1), visibility 0s;}
     .nav-mobile a{font-size:16px; color:var(--navy); padding:14px 0; border-bottom:1px solid var(--line);}
     .nav-overlay{position:fixed; inset:0; background:rgba(20,31,61,.5); opacity:0; visibility:hidden; transition:opacity .3s; z-index:55;}
     .nav-overlay.open{opacity:1; visibility:visible;}
