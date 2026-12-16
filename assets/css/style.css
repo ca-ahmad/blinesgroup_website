@@ -103,6 +103,8 @@
   @keyframes scan{from{transform:translateX(-100%);} to{transform:translateX(100%);}}
   .about-stamp{width:360px; max-width:88%;}
   .about-stamp .bl-stamp-svg{width:100%; height:auto;}
+  .about-logo{width:auto; max-width:100%;}
+  .about-logo .bl-gold-logo{width:auto; height:370px; max-height:46vh; display:block; margin:0 auto;}
 
   /* stats */
   .stats{background:var(--navy); color:#fff; position:relative; overflow:hidden;}
