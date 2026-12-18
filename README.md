@@ -4,14 +4,15 @@ Static bilingual (English / العربية) single-page corporate website, fully
 
 ## Structure
 ```
-index.html          Home (hero, about, services, products, how we work)
+index.html          Home (hero, about, services with pop-up details, how we work)
 contact.html        Contact page (form → thank-you)
-work.html           Our Work (password-protected)
+products.html       Our Products (public)
+work.html           Redirects to products.html (old link)
 thank-you.html      Message received confirmation
 assets/
   css/style.css     All styling
   js/app.js         All behavior (language toggle, nav, smooth scroll,
-                    reveal, counters, contact form, work-page lock)
+                    reveal, counters, contact form, service pop-up)
   img/stamp-navy.svg  Animated circular seal (brand logo)
 ```
 Only external dependency: Alexandria font from Google Fonts (loaded via a `<link>` in each page).
@@ -23,7 +24,6 @@ Only external dependency: Alexandria font from Google Fonts (loaded via a `<link
 4. After ~1 minute you get a link like `https://<username>.github.io/<repo>/`.
 
 ## Notes before going live
-- **Work page password:** currently `blines2026`, set in `assets/js/app.js` (`var PASS=`). This is client-side only (can be bypassed via dev tools). Change it, and for real protection a server/back end is needed.
 - **Contact form:** opens the visitor's email app with a ready message to `info@blinesgroup.com`, then shows `thank-you.html`. To send directly (without the visitor's email app), connect a form service after hosting is purchased.
 - **Default language:** English, with an EN/AR toggle (choice is remembered per visitor).
 
