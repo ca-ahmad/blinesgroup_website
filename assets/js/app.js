@@ -102,23 +102,6 @@
 
 if(location.hash){var _t=document.querySelector(location.hash); if(_t){setTimeout(function(){window.scrollTo(0,_t.offsetTop-70);},60);}}
 
-/* ---- work page lock ---- */
-(function(){
-  var PASS='blines2026'; /* change this password */
-  var gate=document.getElementById('lockGate'), grid=document.getElementById('workGrid'),
-      inp=document.getElementById('lockInput'), btn=document.getElementById('lockBtn'), err=document.getElementById('lockErr');
-  if(!gate) return;
-  function tryOpen(){
-    if(inp.value===PASS){ gate.style.display='none'; grid.classList.add('show');
-      try{sessionStorage.setItem('blWorkOk','1');}catch(e){}
-      grid.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
-    else { err.textContent=(document.documentElement.lang==='ar'?'رمز المرور غير صحيح':'Incorrect password'); inp.value=''; }
-  }
-  btn.addEventListener('click',tryOpen);
-  inp.addEventListener('keydown',function(e){ if(e.key==='Enter') tryOpen(); });
-  try{ if(sessionStorage.getItem('blWorkOk')==='1'){ gate.style.display='none'; grid.classList.add('show'); grid.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in'); }); } }catch(e){}
-})();
-
 /* ---- work category filter (in-place, no navigation) ---- */
 (function(){
   var btns=document.querySelectorAll('.wf-btn'); if(!btns.length) return;
@@ -132,4 +115,50 @@ if(location.hash){var _t=document.querySelector(location.hash); if(_t){setTimeou
   btns.forEach(function(b){ b.addEventListener('click',function(){
     btns.forEach(function(x){x.classList.remove('active');}); b.classList.add('active'); apply(b.getAttribute('data-cat'));
   }); });
+})();
+
+/* ---- service popup ---- */
+(function(){
+  var modal=document.getElementById('svcModal'); if(!modal) return;
+  var title=document.getElementById('svcTitle'), body=document.getElementById('svcBody'), ic=document.getElementById('svcIc'),
+      contact=document.getElementById('svcContact'), wa=document.getElementById('svcWa'), lastBtn=null, current=null;
+  var WA='962790185291';
+  function isAr(){ return document.documentElement.lang==='ar'; }
+  function links(){
+    if(!current) return;
+    var h=current.querySelector('h3'), name=h.getAttribute(isAr()?'data-ar':'data-en'), tmp=document.createElement('div');
+    tmp.innerHTML=name; name=tmp.textContent;
+    contact.href='contact.html?service='+encodeURIComponent(name);
+    var msg=isAr()?('مرحباً، أرغب بطلب خدمة: '+name):('Hello, I would like to request: '+name);
+    wa.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+  }
+  function open(card,btn){
+    current=card; lastBtn=btn;
+    var h=card.querySelector('h3');
+    title.setAttribute('data-en',h.getAttribute('data-en')); title.setAttribute('data-ar',h.getAttribute('data-ar')); title.innerHTML=h.innerHTML;
+    ic.innerHTML=card.querySelector('.ic').innerHTML;
+    body.innerHTML=card.querySelector('.svc-data').innerHTML;
+    body.querySelectorAll('li').forEach(function(li,i){ li.style.animationDelay=(0.08+i*0.06)+'s'; });
+    links();
+    modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.classList.add('modal-open');
+    setTimeout(function(){ modal.querySelector('.svc-x').focus(); },50);
+  }
+  function close(){
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.classList.remove('modal-open');
+    if(lastBtn) lastBtn.focus();
+  }
+  document.querySelectorAll('.svc-card').forEach(function(card){
+    var b=card.querySelector('.svc-more'); if(b) b.addEventListener('click',function(){ open(card,b); });
+  });
+  modal.querySelectorAll('[data-close]').forEach(function(el){ el.addEventListener('click',close); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && modal.classList.contains('open')) close(); });
+  var lt=document.getElementById('langToggle'); if(lt) lt.addEventListener('click',function(){ setTimeout(links,0); });
+})();
+
+/* ---- contact form: prefill requested service from ?service= ---- */
+(function(){
+  var f=document.getElementById('f-msg'); if(!f || !window.URLSearchParams) return;
+  var sv=new URLSearchParams(location.search).get('service'); if(!sv) return;
+  var ar=document.documentElement.lang==='ar';
+  f.value=(ar?'أرغب بطلب خدمة: ':'I would like to request: ')+sv+'\n';
 })();
