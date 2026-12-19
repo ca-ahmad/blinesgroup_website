@@ -1,6 +1,9 @@
 (function(){
   var DEFAULT_LANG='en', LANG=DEFAULT_LANG;
   try{var s=localStorage.getItem('blSiteLang'); if(s==='en'||s==='ar') LANG=s;}catch(e){}
+  /* ?lang=ar / ?lang=en in the URL wins (used by search engines and shared links) */
+  var qm=location.search.match(/[?&]lang=(en|ar)\b/);
+  if(qm){ LANG=qm[1]; try{localStorage.setItem('blSiteLang',LANG);}catch(e){} }
 
   var TXT={
     en:{other:'العربية',eName:'Please enter your name.',eEmail:'Please enter a valid email address.',eMsg:'Please describe the service you need.',
@@ -17,7 +20,22 @@
     document.documentElement.setAttribute('dir',LANG==='ar'?'rtl':'ltr');
     document.querySelectorAll('[data-'+LANG+']').forEach(function(el){ el.innerHTML=el.getAttribute('data-'+LANG); });
     document.querySelectorAll('[data-'+LANG+'-ph]').forEach(function(el){ el.setAttribute('placeholder',el.getAttribute('data-'+LANG+'-ph')); });
+    document.querySelectorAll('[data-'+LANG+'-content]').forEach(function(el){ el.setAttribute('content',el.getAttribute('data-'+LANG+'-content')); });
     var lab=document.querySelector('#langToggle .lt-label'); if(lab) lab.textContent=t('other');
+    setLangUrl();
+  }
+  /* keep the address bar + canonical in step with the language shown:
+     English = plain URL, Arabic = ?lang=ar (matches the hreflang links in <head>) */
+  function setLangUrl(){
+    var params=location.search.replace(/^\?/,'').split('&').filter(function(x){ return x && !/^lang=/.test(x); });
+    if(LANG==='ar') params.push('lang=ar');
+    var qs=params.length?'?'+params.join('&'):'';
+    if(document.querySelector('meta[name="robots"][content^="index"]')){
+      var canon=document.querySelector('link[rel="canonical"]');
+      if(!canon){ canon=document.createElement('link'); canon.rel='canonical'; document.head.appendChild(canon); }
+      canon.href=location.origin+location.pathname.replace(/index\.html$/,'')+(LANG==='ar'?'?lang=ar':'');
+    }
+    if(qs!==location.search){ try{ history.replaceState(null,'',location.pathname+qs+location.hash); }catch(e){} }
   }
   var lt=document.getElementById('langToggle');
   if(lt) lt.addEventListener('click',function(){ LANG=(LANG==='en'?'ar':'en'); try{localStorage.setItem('blSiteLang',LANG);}catch(e){} applyLang(); });
