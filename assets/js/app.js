@@ -180,3 +180,32 @@ if(location.hash){var _t=document.querySelector(location.hash); if(_t){setTimeou
   var ar=document.documentElement.lang==='ar';
   f.value=(ar?'أرغب بطلب خدمة: ':'I would like to request: ')+sv+'\n';
 })();
+
+/* ---- analytics events (GA4) for the daily visitor report ---- */
+(function(){
+  function track(name,params){ try{ if(typeof window.gtag==='function') window.gtag('event',name,params||{}); }catch(e){} }
+  function page(){ return (location.pathname.split('/').pop()||'index.html'); }
+  // which service a visitor opened in the "What we offer" popup
+  document.querySelectorAll('.svc-card .svc-more').forEach(function(b){
+    b.addEventListener('click',function(){
+      var h=b.closest('.svc-card').querySelector('h3'), t=document.createElement('div');
+      t.innerHTML=h.getAttribute('data-en')||h.innerHTML;
+      track('service_view',{service_name:t.textContent.trim(),site_lang:document.documentElement.lang});
+    });
+  });
+  // WhatsApp clicks, with where on the site they happened
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href*="wa.me"]'); if(!a) return;
+    var where=a.id==='svcWa'?'service_popup':(a.closest('footer')?'footer':'page');
+    track('whatsapp_click',{link_location:where,page_name:page()});
+  });
+  // interest in a product ("Learn more" on the products page)
+  document.querySelectorAll('.prod-more').forEach(function(b){
+    b.addEventListener('click',function(){
+      var c=b.closest('article,.prod-card,section'), h=c&&c.querySelector('h2,h3');
+      track('product_interest',{product_name:h?(h.getAttribute('data-en')||h.textContent).trim():'General Accounting'});
+    });
+  });
+  // the contact form leads to thank-you.html: count it as a lead
+  if(page()==='thank-you.html') track('generate_lead',{form:'contact'});
+})();
