@@ -31,3 +31,9 @@ Only external dependency: Alexandria font from Google Fonts (loaded via a `<link
 - Text / sections: edit the `.html` files.
 - Colors, spacing, layout: `assets/css/style.css` (brand tokens at the top under `:root`).
 - Behavior: `assets/js/app.js`.
+
+## SEO
+- Each page has English + Arabic title/description (`data-en` / `data-ar` on `<title>`, `data-en-content` / `data-ar-content` on the description); `app.js` swaps them with the language.
+- Arabic version of any page = same URL + `?lang=ar` (declared with `hreflang` in each `<head>` and in `sitemap.xml`). `app.js` adds the matching canonical link.
+- Social preview image: `assets/img/og-image.jpg` (1200×630). Structured data (JSON-LD) is in the `<head>` of index, products and contact.
+- When adding a page: copy the SEO block from an existing `<head>` and add the page to `sitemap.xml`.
